@@ -13,6 +13,7 @@
                 :fetch-suggestions="onQuerySearchAction"
                 :placeholder="searchEngine.name"
                 :trigger-on-focus="false"
+                placement="top-start"
                 v-model="searchText"
                 @select="onSearchAction"
                 @keyup.enter.native.exact="onSearchAction"

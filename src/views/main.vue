@@ -11,19 +11,7 @@
                 @remove="onBookmarkRemoveAction"
             )
 
-        .main-content
-            .main__header(:class="config.engineName")
-                search-box(
-                    :engineName="config.engineName"
-                    :engineNavName="config.engineNavName"
-                    @search="onSearchAction"
-                    @update="onConfigUpdateAction"
-                )
-                .search-border
-                button.btn-setting(@click="onToggleSettingAction")
-                    svg.octicon.oction-x(v-html="octicons.x.path" v-if="config.showSetting")
-                    svg.octicon.oction-gear(v-html="octicons.gear.path" v-else)
-
+        main.main-content(@scroll.passive="onMainScroll")
             .main__trending
                 github-trending(
                     :lang="config.lang"
@@ -33,6 +21,27 @@
                     @tap="onLinkTapAction"
                     @update="onConfigUpdateAction"
                 )
+
+            .main__search(
+                role="search"
+                :class="[config.engineName, { 'main__search--visible': showSearch }]"
+            )
+                .search-border
+                search-box(
+                    :engineName="config.engineName"
+                    :engineNavName="config.engineNavName"
+                    @search="onSearchAction"
+                    @update="onConfigUpdateAction"
+                )
+
+        button.btn-setting(
+            type="button"
+            :aria-label="$t('Setting')"
+            :aria-expanded="config.showSetting"
+            @click="onToggleSettingAction"
+        )
+            svg.octicon.oction-x(v-html="octicons.x.path" v-if="config.showSetting")
+            svg.octicon.oction-gear(v-html="octicons.gear.path" v-else)
 
         main-setting(v-model="config" @upload="onUploadAction" @import="onImportBookmarks")
         dialog-bookmark-edit(v-model="dialog")
@@ -60,6 +69,7 @@ export default {
         return {
             octicons,
             config: { ...defaultConfig, ...cfg },
+            showSearch: false,
             dialog: {
                 show: false,
                 form: {},
@@ -72,6 +82,10 @@ export default {
     },
     methods: {
         ...mapActions('bookmark', ['removeBookmark', 'restoreBackupBookmarks', 'saveBookmark']),
+
+        onMainScroll({ currentTarget }) {
+            this.showSearch = currentTarget.scrollTop > 0;
+        },
 
         // 搜索事件
         onSearchAction(url, jump = false) {

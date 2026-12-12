@@ -1,9 +1,5 @@
 <template lang="pug">
-    iscroll-view.github-trending(
-        :scrollerClass="{scroller: true}"
-        :options="{mouseWheel: true}"
-        ref="scrollView"
-    )
+    .github-trending
         .github-trending__title
             .select
                 el-select(v-model="query.since")
@@ -147,7 +143,6 @@ export default {
 
             this.loading = false;
             loadingInstance.close();
-            this.$refs.scrollView.refresh();
         },
         onLinkTapAction(link, jump) {
             this.$emit('tap', link, jump);

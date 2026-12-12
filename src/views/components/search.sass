@@ -70,6 +70,10 @@
 
 .el-autocomplete-suggestion
     cursor: pointer
+    &[x-placement^=top] .popper__arrow
+        border-top-color: var(--borderColor)
+        &::after
+            border-top-color: var(--background)
     li
         padding: 0
         &:hover

@@ -33,12 +33,27 @@
     &-content
         flex: 1
         max-width: 100%
+        overflow-y: auto
         background: var(--backgroundLighter)
 
-    // 头部
-    &__header
-        width: 100%
+    // 热榜区域
+    &__trending
+        min-height: 100%
+
+    // 底部搜索栏
+    &__search
+        position: sticky
+        bottom: 0
+        z-index: 20
         background: var(--background)
+        opacity: 0
+        pointer-events: none
+        transition: opacity 0.2s ease
+        &--visible, &:focus-within
+            opacity: 1
+            pointer-events: auto
+        .search
+            margin: 0 auto
         .search-border
             height: 4px
             width: 100%
@@ -79,20 +94,19 @@
             .el-tabs__item.is-active, .el-tabs__item:hover
                 color: #de5733
 
-        .btn-setting
-            position: absolute
-            top: 10px
-            right: 10px
-            display: flex
-            width: 30px
-            height: 30px
-            align-items: center
-            justify-content: center
-            border: 0
-            background: var(--background)
-            cursor: pointer
-            outline: 0
-            z-index: 101
+    .btn-setting
+        position: absolute
+        top: 10px
+        right: 20px
+        display: flex
+        width: 30px
+        height: 30px
+        align-items: center
+        justify-content: center
+        border: 0
+        background: var(--background)
+        cursor: pointer
+        z-index: 101
         .oction-gear
             width: 14px
             height: 14px
@@ -101,10 +115,3 @@
             width: 12px
             height: 16px
             fill: var(--fontColor)
-
-    // trending
-    &__trending
-        position: relative
-        width: 100%
-        height: calc(100vh - 109px)
-        z-index: 10
