@@ -13,9 +13,7 @@
                         el-switch(v-model="config.openSearchInNewTab")
                     el-form-item(:label="$t('openLinkInNewTab')")
                         el-switch(v-model="config.openLinkInNewTab")
-                    el-form-item(:label="$t('openBookmarkInNewTab')")
-                        el-switch(v-model="config.openBookmarkInNewTab")
-                .el-card__tips {{$t('GoalOpeningMethodNote')}}
+                .el-card__tips {{$t('GoalOpeningMethodNote', { name: manifest.name })}}
 
             el-card
                 div(slot="header") {{$t('View')}}
@@ -24,20 +22,8 @@
                         el-select(v-model="config.locale" size="medium")
                             el-option(label="中文" value="zh")
                             el-option(label="English" value="en")
-                    el-form-item(:label="$t('showBookmark')")
-                        el-switch(v-model="config.showBookmark")
-                    el-form-item(:label="$t('collapseBookmark')")
-                        el-switch(v-model="config.collapseBookmark")
                     el-form-item(:label="$t('Theme')")
                         el-switch(v-model="config.nightMode")
-                    el-form-item(:label="$t('importTopSites')")
-                        el-button(type="info" size="medium" round @click="onImportTopSites") {{$t('import')}}
-
-            //- el-card
-            //-     div(slot="header") {{$t('Search')}}
-            //-     el-form
-            //-         el-form-item(:label="$t('showBookmark')")
-            //-             el-switch(v-model="config.showBookmark")
 
             el-card
                 div(slot="header") {{$t('DataBackup')}}
@@ -54,9 +40,9 @@
 
             el-card
                 div(slot="header") {{$t('About')}}
-                a.link(href="https://github.com/zhuowenli/" target="_blank") {{$t('AboutAuthor')}}
-                a.link(href="https://github.com/zhuowenli/githuber/issues" target="_blank") {{$t('Feedback')}}
-                a.link(href="https://github.com/zhuowenli/githuber" target="_blank") {{$t('SourceCode')}}
+                a.link(href="https://github.com/lemonAlpha23" target="_blank") {{$t('AboutAuthor')}}
+                a.link(href="https://github.com/lemonAlpha23/githuber/issues" target="_blank") {{$t('Feedback')}}
+                a.link(href="https://github.com/lemonAlpha23/githuber" target="_blank") {{$t('SourceCode')}}
                 .version v{{manifest.version}}
 </template>
 
@@ -79,9 +65,9 @@ export default {
     methods: {
         // 导出配置
         onExportAction() {
-            const config = storage.getItem('GITHUBER_CONFIGURATION');
+            // 保留旧版备份格式，方便用户在旧版恢复已有书签。
             const bookmarks = storage.getItem('GITHUBER_BOOKMARKS') || [];
-            const data = JSON.stringify({ config, bookmarks });
+            const data = JSON.stringify({ config: this.config, bookmarks });
 
             const blob = new Blob([data], { type: 'text/plain;charset=utf-8' });
             fileSaver.saveAs(blob, 'Backup.githuber', true);
@@ -106,12 +92,6 @@ export default {
             };
             reader.readAsText(file);
         },
-
-        onImportTopSites() {
-            chrome.topSites.get(sites => {
-                this.$emit('import', sites);
-            });
-        }
     },
     watch: {
         value() {

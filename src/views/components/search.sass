@@ -9,8 +9,6 @@
 .search
     display: block
     width: 100%
-    max-width: 540px
-    padding: 10px 20px 15px
     background: var(--background)
 
     .el-autocomplete
@@ -25,8 +23,12 @@
     .el-input
         &--prefix .el-input__inner
             padding-left: 46px
+        &--suffix .el-input__inner
+            padding-right: 76px
         &__prefix
             left: 0
+        &__suffix
+            right: 48px
         &-group__append
             position: absolute
             right: 1px
@@ -47,26 +49,15 @@
         display: inline-block
         width: 46px
         height: 40px
-        outline: 0
+        border: 0
         cursor: pointer
-        @each $icon in google, baidu, bing, yahoo, dogedoge
+        @each $icon in google, bing, dogedoge, startpage
             &--#{$icon}
                 background: url('../../assets/search-#{$icon}.png') center center no-repeat;
                 background-size: 30px 30px
         &--duckduckgo
             background: url('../../assets/search-duckduckgo.svg') center center no-repeat
             background-size: 30px 30px
-
-    .el-tabs
-        // padding-left: 20px
-        padding-bottom: 5px
-        &__item
-            text-align: center
-        &__header
-            margin-bottom: 0
-        &__nav-wrap:after
-            display: none
-
 
 .el-autocomplete-suggestion
     cursor: pointer

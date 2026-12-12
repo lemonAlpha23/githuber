@@ -25,18 +25,3 @@ export default new Vue({
     store,
     render: c => c(main)
 }).$mount('#app');
-
-if (chrome && chrome.runtime) {
-    // 添加书签
-    const { id } = chrome.runtime;
-
-    if (id) {
-        chrome.runtime.onMessage.addListener((request) => {
-            const { name, message } = request;
-
-            if (name === 'add' && message.id === id) {
-                store.dispatch('bookmark/fetchBookmarks');
-            }
-        });
-    }
-}

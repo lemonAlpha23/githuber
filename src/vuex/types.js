@@ -16,10 +16,3 @@ export const RECEIVE_SEARCH_ENGINES = 'RECEIVE_SEARCH_ENGINES';
 // ===========================
 export const RECEIVE_GITHUB_TRENDINGS = 'RECEIVE_GITHUB_TRENDINGS';
 
-// 书签
-// ===========================
-export const RECEIVE_BOOKMARKS = 'RECEIVE_BOOKMARKS';
-export const SAVE_BOOKMARKS = 'SAVE_BOOKMARKS';
-export const DELETE_BOOKMARKS = 'DELETE_BOOKMARKS';
-export const RESTORE_BACKUP_BOOKMARKS = 'RESTORE_BACKUP_BOOKMARKS';
-

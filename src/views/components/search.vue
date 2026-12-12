@@ -1,35 +1,32 @@
 <template lang="pug">
     .search
         el-form(@submit.prevent.native="")
-            el-tabs(v-model="activeEngineNavName" @tab-click="onSearchNameTapAction")
-                el-tab-pane(
-                    v-for="item in searchEngine.engines"
-                    :label="$t(item.name)"
-                    :name="item.value"
-                    :key="item.name"
-                )
             el-autocomplete(
                 clearable
                 :fetch-suggestions="onQuerySearchAction"
                 :placeholder="searchEngine.name"
                 :trigger-on-focus="false"
-                placement="top-start"
+                placement="bottom-start"
                 v-model="searchText"
                 @select="onSearchAction"
-                @keyup.enter.native.exact="onSearchAction"
-                @keyup.enter.native.shift="onSearchAction($event, true)"
+                @keydown.enter.native.exact="onSearchEnter"
+                @keydown.enter.native.shift="onSearchEnter($event, true)"
             )
                 el-dropdown(
                     slot="prefix"
                     trigger="click"
-                    placement="top-start"
+                    placement="bottom-start"
                     @command="onEngineChangeAction"
                 )
-                    i.icon-search(:class="`icon-search--${activeEngineName}`")
+                    button.icon-search(
+                        type="button"
+                        :aria-label="$t('SearchEngine')"
+                        :class="`icon-search--${searchEngine.value}`"
+                    )
                     el-dropdown-menu(slot="dropdown")
                         el-dropdown-item(
                             v-for="item in searchEngines"
-                            :key="item.valuw"
+                            :key="item.value"
                             :command="item"
                         ) {{$t(item.name)}}
 
@@ -38,79 +35,69 @@
                     .suggestion__url(v-else-if="props.item.url") {{props.item.name}}
                     .suggestion__word(v-else) {{props.item.name}}
 
-                el-button(slot="append" icon="el-icon-search" @click="onSearchAction")
-
+                el-button(
+                    slot="append"
+                    icon="el-icon-search"
+                    :aria-label="$t('Search')"
+                    @click="onSearchAction"
+                )
 </template>
 
 <script>
 import { mapGetters, mapActions } from 'vuex';
-import searchEngines from './searchEngines';
+import defaultConfig from '../../services/config';
+import searchEngines from '../../services/searchEngines';
 
 export default {
     name: 'search-box',
     props: {
         engineName: String,
-        engineNavName: String,
     },
     data() {
         return {
             searchEngines,
             searchText: '',
-            activeEngineName: this.engineName || 'google',
-            activeEngineNavName: this.engineNavName || 'Web',
         };
     },
     computed: {
-        ...mapGetters('search', ['suggestions', 'superpages', 'customSearchEngines']),
+        ...mapGetters('search', ['customSearchEngines']),
         // 搜索引擎
         searchEngine() {
-            return this.searchEngines.find(item => (item.value === this.activeEngineName));
-        },
-        // 搜索导航
-        searchEngineNav() {
-            return this.searchEngine.engines.find(item => (item.value === this.activeEngineNavName));
+            const selected = this.searchEngines.find(item => item.value === this.engineName);
+            return selected || this.searchEngines.find(item => item.value === defaultConfig.engineName);
         },
     },
     mounted() {
         this.fetchCustomSearchEngine();
     },
     methods: {
-        ...mapActions('search', ['fetchSuggestion', 'fetchSuperpage', 'fetchCustomSearchEngine']),
+        ...mapActions('search', ['fetchCustomSearchEngine']),
 
         /**
          * 搜索联想
          * @param {String} str 搜索内容
          * @param {Function} cb 回调
          */
-        async onQuerySearchAction(str, cb) {
-            const result = [];
-
-            if (str) {
-                // try {
-                //     // 百度取消了网站联想的功能
-                //     // await this.fetchSuperpage(str);
-                //     await this.fetchSuggestion(str);
-
-                //     this.suggestions.map(name => result.push({ name }));
-
-                //     // if (this.superpages.length) {
-                //     //     result.unshift({
-                //     //         ...this.superpages[0],
-                //     //         value: str
-                //     //     });
-                //     // }
-                // } catch (e) {
-                //     console.log(e);
-                // }
-
-                this.customSearchEngines.map(item => result.unshift({
-                    name: `${this.$t('SearchFrom')} ${item.name}`,
-                    search: item.url,
-                    value: str
-                }));
+        onQuerySearchAction(str, cb) {
+            if (!str) {
+                cb([]);
+                return;
             }
 
-            cb(result);
+            cb(this.customSearchEngines.slice().reverse().map(item => ({
+                name: `${this.$t('SearchFrom')} ${item.name}`,
+                search: item.url,
+                value: str,
+            })));
+        },
+
+        onSearchEnter(event, jump = false) {
+            if (event.defaultPrevented || event.isComposing || event.repeat || event.target.tagName !== 'INPUT') {
+                return;
+            }
+
+            event.preventDefault();
+            this.onSearchAction(event, jump);
         },
 
         /**
@@ -128,11 +115,12 @@ export default {
             }
 
             if (search) {
+                const query = encodeURIComponent(this.searchText);
                 if (/%s/.test(search)) {
-                    return this.$emit('search', search.replace('%s', this.searchText));
+                    return this.$emit('search', search.replace('%s', query));
                 }
 
-                return this.$emit('search', search + this.searchText);
+                return this.$emit('search', search + query);
             }
 
             if (url) {
@@ -143,48 +131,19 @@ export default {
                 this.searchText = name;
             }
 
-            return this.$emit('search', `${this.searchEngineNav.url}${this.searchText}`, jump);
+            const query = encodeURIComponent(this.searchText);
+            return this.$emit('search', `${this.searchEngine.url}${query}`, jump);
         },
 
         /**
          * 切换搜索引擎
-         *
-         * @param {Object} item
-         * @param {Object} item.value 搜索引擎
+         * @param {Object} item 搜索引擎选项
+         * @param {String} item.value 搜索引擎标识
          */
-        onEngineChangeAction(item) {
-            this.activeEngineName = item.value;
-            this.activeEngineNavName = 'Web';
+        onEngineChangeAction({ value }) {
+            this.$emit('update', { engineName: value });
         },
-
-        /**
-         * 切换搜索引擎导航
-         *
-         * @param {Object} item
-         * @param {Object} item.name 导航类型
-         */
-        onSearchNameTapAction({ name }) {
-            this.activeEngineNavName = name;
-        },
-
-        onSubmit(e) {
-            console.log(e);
-        }
     },
-    watch: {
-        activeEngineName(val) {
-            this.$emit('update', { engineName: val });
-        },
-        activeEngineNavName(val) {
-            this.$emit('update', { engineNavName: val });
-        },
-        engineName(val) {
-            this.activeEngineName = val;
-        },
-        engineNavName(val) {
-            this.activeEngineNavName = val;
-        },
-    }
 };
 </script>
 

@@ -8,12 +8,11 @@
 
 export default {
     // search
-    Baidu: 'Baidu',
     Google: 'Google',
     Bing: 'Bing',
     DuckDuckGo: 'DuckDuckGo',
-    Yahoo: 'Yahoo',
     DogeDoge: 'DogeDoge',
+    Startpage: 'Startpage',
     Web: 'Web',
     Images: 'Images',
     News: 'News',
@@ -22,10 +21,10 @@ export default {
     Maps: 'Maps',
     Sports: 'Sports',
     Search: 'Search',
+    SearchEngine: 'Search engine',
     SearchFrom: 'Search From',
 
-    NewTabs: 'New Tabs',
-    Bookmark: 'Bookmark',
+    NewTabs: '{name} · New Tab',
 
     // setting
     Setting: 'Setting',
@@ -35,17 +34,12 @@ export default {
     AdditionalSearchEngine: 'Additional search engine',
     openSearchInNewTab: 'Open search in new tab',
     openLinkInNewTab: 'Open link in new tab',
-    openBookmarkInNewTab: 'Open bookmark in new tab',
-    GoalOpeningMethodNote: 'Note: The above open method only works on Githuber internal modules.',
+    GoalOpeningMethodNote: 'These settings apply to searches and links opened from {name}.',
 
     // 视图
     View: 'View',
-    showBookmark: 'Show Bookmark',
-    collapseBookmark: 'Collapse Bookmark',
     Theme: 'Night Mode',
     Language: 'Language',
-    importTopSites: 'Import top sites',
-    import: 'Import',
 
     // 数据备份
     DataBackup: 'Data Backup',
@@ -58,16 +52,6 @@ export default {
     SourceCode: 'Source code',
 
     // dialog
-    Add: 'Add',
-    Edit: 'Edit',
-    Save: 'Save',
-    Cancel: 'Cancel',
-    Name: 'Name',
-    Url: 'Url',
-    Logo: 'Logo',
-    DeleteSuccess: 'Delete Success!',
-    AddSuccess: 'Add Success!',
-    EditSuccess: 'Edit Success!',
     KeepUpload: 'Upload',
     Delete: 'Delete',
     UploadNote: 'Drop file here or click to upload',
@@ -78,6 +62,9 @@ export default {
     ThisWeek: 'This week',
     ThisMonth: 'This month',
     AllLanguages: 'All Languages',
+    Repositories: 'Repositories',
+    Developers: 'Developers',
+    BuiltBy: 'Built by',
 
     // network error
     NetworkErrorTitle: 'Network error',

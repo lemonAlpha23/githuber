@@ -71,11 +71,11 @@ export const actions = {
         commit(types.RECEIVE_SEARCH_ENGINES, [
             {
                 name: 'GitHub',
-                url: 'https://github.com/search?utf8=✓&q=%s'
+                url: 'https://github.com/search?q=%s&type=repositories&s=stars&o=desc'
             },
             {
-                name: 'Stack Overflow',
-                url: 'http://stackoverflow.com/search?q=%s'
+                name: 'Linux Do',
+                url: 'https://linux.do/search?q=%s'
             },
         ]);
     },

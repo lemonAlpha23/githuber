@@ -1,20 +1,12 @@
 {
     "manifest_version": 3,
-    "name": "GITHUBER - New Tab",
-    "description": "Display Github Trending repositories on New Tab Extensions",
-    "version": "1.8.1",
+    "name": "RepoNova",
+    "description": "Discover trending GitHub repositories and search the web from every new tab.",
+    "version": "1.8.11",
     "icons": {
         "16": "assets/icon/icon-16.png",
         "48": "assets/icon/icon-48.png",
         "128": "assets/icon/icon-128.png"
-    },
-    "action": {
-        "default_icon": {
-            "16": "assets/icon/icon-16.png",
-            "48": "assets/icon/icon-48.png",
-            "128": "assets/icon/icon-128.png"
-        },
-        "default_popup": "./popup.html"
     },
     "content_security_policy": {
         "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https://gtrend.infly.io http://suggestion.baidu.com http://nssug.baidu.com http://githuber.zhuowenli.com http://up-z0.qiniu.com"

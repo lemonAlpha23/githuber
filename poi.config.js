@@ -7,6 +7,7 @@
 'use strict';
 
 const path = require('path');
+const manifest = require('./static/manifest.json');
 
 module.exports = (options, req) => ({
     entry: 'src/index.js',
@@ -17,7 +18,7 @@ module.exports = (options, req) => ({
         static: 'static/[name]-[hash].[ext]',
     },
     html: {
-        title: 'New Tabs',
+        title: manifest.name,
         template: 'index.html',
     },
     resolve: true,

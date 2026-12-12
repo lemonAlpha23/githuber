@@ -7,31 +7,32 @@
 @import '../../stylesheet/common.sass'
 
 .github-trending
-    padding: 10px
-
     &__title
         display: flex
-        flex-direction: row
         align-items: center
         flex-wrap: wrap
-        padding-left: 5px
-        padding-right: 45px
+        gap: 10px
+        padding: 10px 55px 10px 15px
         .el-radio-group
-            margin-left: 5px
+            margin-inline-start: auto
             white-space: nowrap
 
         .select
-            flex: 1
             display: flex
             align-items: center
+            flex-wrap: wrap
+            gap: 10px
+            min-width: 0
+            max-width: 100%
 
         .el-select
-            margin: 5px
+            max-width: 100%
             &.language
                 display: flex
             &__tags
                 position: relative
                 display: flex
+                flex-wrap: wrap
                 max-width: none !important
                 padding: 5px 30px 5px 2px
                 min-width: 195px
@@ -39,6 +40,7 @@
                 top: 0
                 & > span
                     display: flex
+                    flex-wrap: wrap
                 & > .el-select__input
                     margin-left: 5px
                 & + .el-input
@@ -57,6 +59,7 @@
         display: flex
         flex-direction: row
         flex-wrap: wrap
+        padding: 10px
 
     &__loading
         position: relative
@@ -70,11 +73,11 @@
         .title
             font-size: 32px
             font-weight: bold
-            color: #333333
+            color: var(--fontColor)
             margin: 0
         .content
             font-size: 16px
-            color: #888888
+            color: var(--gray)
             margin-bottom: 20px
         .button
             height: 58px
@@ -257,37 +260,21 @@
 
 @media only screen and (min-width: 960px)
     .github-trending .trending
-        width: 50%
-        max-width: 50%
-    .main-aside:not(.main-aside--show), .main-aside--collapse
-        & ~ .main-content .github-trending .trending
-            width: 33.3%
+        width: 33.3%
 
 @media only screen and (min-width: 1280px)
     .github-trending .trending
-        width: 33.3%
-    .main-aside:not(.main-aside--show), .main-aside--collapse
-        & ~ .main-content .github-trending .trending
-            width: 25%
+        width: 25%
 
 @media only screen and (min-width: 1600px)
     .github-trending .trending
-        width: 25%
-    .main-aside:not(.main-aside--show), .main-aside--collapse
-        & ~ .main-content .github-trending .trending
-            width: 20%
+        width: 20%
 
 @media only screen and (min-width: 1920px)
     .github-trending .trending
-        width: 20%
-    .main-aside:not(.main-aside--show), .main-aside--collapse
-        & ~ .main-content .github-trending .trending
-            width: 16.66%
+        width: 16.66%
 
 @media only screen and (min-width: 2560px)
     .github-trending .trending
-        width: 16.66%
-    .main-aside:not(.main-aside--show), .main-aside--collapse
-        & ~ .main-content .github-trending .trending
-            width: 14.285%
+        width: 14.285%
 

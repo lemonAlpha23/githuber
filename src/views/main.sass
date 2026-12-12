@@ -10,97 +10,38 @@
     height: 100vh
     overflow: hidden
 
-    // 左侧悬浮栏
-    &-aside
-        position: relative
-        background: var(--background)
-        box-shadow: 0 0 3px 0 var(--shadowColor)
-        transform: translateX(-100%)
-        transition: all 0.2s ease
-        width: 0
-        overflow: hidden
-        flex-shrink: 0;
-        &--show
-            width: 300px
-            transform: translate3d(0, 0, 0)
-            & + .main-content
-                max-width: calc(100% - 300px);
-            &.main-aside--collapse
-                width: 60px
-                & + .main-content
-                    max-width: calc(100% - 60px);
-
     &-content
         flex: 1
         max-width: 100%
         overflow-y: auto
         background: var(--backgroundLighter)
 
-    // 热榜区域
-    &__trending
-        min-height: 100%
-
-    // 底部搜索栏
     &__search
-        position: sticky
-        bottom: 0
-        z-index: 20
+        flex: 1 1 240px
+        min-width: 0
+        max-width: 540px
+
+    .search-border
+        height: 4px
         background: var(--background)
-        opacity: 0
-        pointer-events: none
-        transition: opacity 0.2s ease
-        &--visible, &:focus-within
-            opacity: 1
-            pointer-events: auto
-        .search
-            margin: 0 auto
-        .search-border
-            height: 4px
-            width: 100%
-            background: var(--background)
-            transition: all 0.2s ease
         &.google
-            .search-border
-                background: linear-gradient(to right, #4285f4 ((100/6) * 1%), #ea4335 ((100/6) * 1%), #ea4335 ((100/6) * 2%), #f9bc05 ((100/6) * 2%), #f9bc05 ((100/6) * 3%), #4285f4 ((100/6) * 3%), #4285f4 ((100/6) * 4%), #34a852 ((100/6) * 4%), #34a852 ((100/6) * 5%), #ea4335 ((100/6) * 5%), #ea4335 ((100/6) * 6%));
-            .el-tabs__active-bar
-                background: #1A73E8
-            .el-tabs__item.is-active, .el-tabs__item:hover
-                color: #1A73E8
-        &.baidu
-            .search-border, .el-tabs__active-bar
-                background: #2d78f4
-            .el-tabs__item.is-active, .el-tabs__item:hover
-                color: #2d78f4
-        &.yahoo
-            .search-border, .el-tabs__active-bar
-                background: #4d00ae
-            .el-tabs__item.is-active, .el-tabs__item:hover
-                color: #4d00ae
+            background: linear-gradient(to right, $google-blue 0% 16.6667%, $google-red 16.6667% 33.3333%, $google-yellow 33.3333% 50%, $google-blue 50% 66.6667%, $google-green 66.6667% 83.3333%, $google-red 83.3333% 100%)
         &.dogedoge
-            .search-border
-                background: #ffce7f
-            .el-tabs__active-bar
-                background: #111
-            .el-tabs__item.is-active, .el-tabs__item:hover
-                color: #111
+            background: $dogedoge-yellow
         &.bing
-            .search-border, .el-tabs__active-bar
-                background: #278483
-            .el-tabs__item.is-active, .el-tabs__item:hover
-                color: #278483
+            background: $bing-green
         &.duckduckgo
-            .search-border, .el-tabs__active-bar
-                background: #de5733
-            .el-tabs__item.is-active, .el-tabs__item:hover
-                color: #de5733
+            background: $duckduckgo-red
+        &.startpage
+            background: $startpage-blue
 
     .btn-setting
         position: absolute
-        top: 10px
+        top: 14px
         right: 20px
         display: flex
         width: 30px
-        height: 30px
+        height: 32px
         align-items: center
         justify-content: center
         border: 0

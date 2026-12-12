@@ -21,9 +21,13 @@
                         :label="item.name"
                     )
 
+            slot(name="search")
+
             el-radio-group(v-model="query.type" size="small")
-                el-radio-button(label="repositories") Repositories
-                el-radio-button(label="developers") Developers
+                el-radio-button(label="repositories") {{$t('Repositories')}}
+                el-radio-button(label="developers") {{$t('Developers')}}
+
+        slot(name="header-divider")
 
         .github-trending__loading(ref="loading" v-show="loading")
 
@@ -55,7 +59,7 @@
                         svg.octicon.octicon-repo-forked(v-html="octicons['repo-forked'].path")
                         span.forks {{item.forks}}
                     .repositories__built
-                        | Built by
+                        | {{$t('BuiltBy')}}
                         img(v-for="(item, inx) in item.builtBy" :key="inx" :src="item.avatar")
 
                 el-card.developers(v-if="query.type === 'developers'")
@@ -95,7 +99,6 @@ export default {
         lang: [String, Array],
         since: String,
         type: String,
-        showBookmark: Boolean
     },
     data() {
         let lang = [];
@@ -166,7 +169,6 @@ export default {
         type(val) {
             this.query.type = val;
         },
-        // showBookmark: 'onReflowedAction'
     }
 };
 </script>

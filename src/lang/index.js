@@ -9,6 +9,7 @@
 import Vue from 'vue';
 import VueI18n from 'vue-i18n';
 import storage from '../services/storage';
+import defaultConfig from '../services/config';
 
 import enLocale from './en';
 import zhLocale from './zh';
@@ -22,7 +23,7 @@ const messages = {
 };
 
 const i18n = new VueI18n({
-    locale: (config && config.locale) || 'en',
+    locale: (config && config.locale) || defaultConfig.locale,
     messages,
 });
 

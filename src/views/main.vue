@@ -1,38 +1,20 @@
 <template lang="pug">
     .main
-        .main-aside(
-            :class="{'main-aside--show': config.showBookmark, 'main-aside--collapse': config.collapseBookmark}"
-        )
-            bookmark(
-                :collapseBookmark="config.collapseBookmark"
-                @tap="onBookmarkTapAction"
-                @add="onBookmarkAddAction"
-                @edit="onBookmarkEditAction"
-                @remove="onBookmarkRemoveAction"
+        main.main-content
+            github-trending(
+                :lang="config.lang"
+                :since="config.since"
+                :type="config.type"
+                @tap="onLinkTapAction"
+                @update="onConfigUpdateAction"
             )
-
-        main.main-content(@scroll.passive="onMainScroll")
-            .main__trending
-                github-trending(
-                    :lang="config.lang"
-                    :since="config.since"
-                    :type="config.type"
-                    :showBookmark="config.showBookmark"
-                    @tap="onLinkTapAction"
-                    @update="onConfigUpdateAction"
-                )
-
-            .main__search(
-                role="search"
-                :class="[config.engineName, { 'main__search--visible': showSearch }]"
-            )
-                .search-border
-                search-box(
-                    :engineName="config.engineName"
-                    :engineNavName="config.engineNavName"
-                    @search="onSearchAction"
-                    @update="onConfigUpdateAction"
-                )
+                .main__search(slot="search" role="search")
+                    search-box(
+                        :engineName="config.engineName"
+                        @search="onSearchAction"
+                        @update="onConfigUpdateAction"
+                    )
+                .search-border(slot="header-divider" :class="config.engineName" aria-hidden="true")
 
         button.btn-setting(
             type="button"
@@ -43,50 +25,35 @@
             svg.octicon.oction-x(v-html="octicons.x.path" v-if="config.showSetting")
             svg.octicon.oction-gear(v-html="octicons.gear.path" v-else)
 
-        main-setting(v-model="config" @upload="onUploadAction" @import="onImportBookmarks")
-        dialog-bookmark-edit(v-model="dialog")
+        main-setting(v-model="config" @upload="onUploadAction")
 </template>
 
 <script>
-import Promise from 'bluebird';
-import { mapActions } from 'vuex';
 import octicons from 'octicons';
 import searchBox from './components/search.vue';
 import githubTrending from './components/github-trending.vue';
-import bookmark from './components/bookmark.vue';
-import dialogBookmarkEdit from './components/dialog-bookmark-edit.vue';
 import mainSetting from './components/setting.vue';
 import storage from '../services/storage';
-import defaultConfig from '../services/config';
+import defaultConfig, { getConfigOverrides } from '../services/config';
 import themeBlack from '../theme/black';
 import themeDefault from '../theme/default';
+import manifest from '../../static/manifest.json';
 
 export default {
     name: 'hero',
-    components: { searchBox, githubTrending, bookmark, mainSetting, dialogBookmarkEdit },
+    components: { searchBox, githubTrending, mainSetting },
     data() {
-        const cfg = storage.getItem('GITHUBER_CONFIGURATION');
+        const savedConfig = storage.getItem('GITHUBER_CONFIGURATION');
         return {
             octicons,
-            config: { ...defaultConfig, ...cfg },
-            showSearch: false,
-            dialog: {
-                show: false,
-                form: {},
-            },
+            config: { ...defaultConfig, ...getConfigOverrides(savedConfig) },
         };
     },
     mounted() {
-        document.title = this.$t('NewTabs');
+        this.onLocaleChange();
         this.onThemeChange();
     },
     methods: {
-        ...mapActions('bookmark', ['removeBookmark', 'restoreBackupBookmarks', 'saveBookmark']),
-
-        onMainScroll({ currentTarget }) {
-            this.showSearch = currentTarget.scrollTop > 0;
-        },
-
         // 搜索事件
         onSearchAction(url, jump = false) {
             if (this.config.openSearchInNewTab || jump) {
@@ -105,15 +72,6 @@ export default {
             }
         },
 
-        // 点击书签跳转
-        onBookmarkTapAction(url, jump = false) {
-            if (this.config.openBookmarkInNewTab || jump) {
-                chrome.tabs.create({ url });
-            } else {
-                chrome.tabs.update({ url });
-            }
-        },
-
         // 显示设置面板
         onToggleSettingAction() {
             this.config.showSetting = !this.config.showSetting;
@@ -124,60 +82,16 @@ export default {
             Object.assign(this.config, item);
         },
 
-        // 添加书签
-        onBookmarkAddAction() {
-            this.dialog = {
-                show: true,
-                form: {
-                    name: '',
-                    url: '',
-                    logo: ''
-                },
-            };
-        },
-
-        // 编辑书签
-        onBookmarkEditAction(item, index) {
-            this.dialog = {
-                index,
-                show: true,
-                edit: true,
-                form: {
-                    name: item.name || '',
-                    url: item.url || '',
-                    logo: item.logo || '',
-                },
-            };
-        },
-
-        // 删除书签
-        async onBookmarkRemoveAction(item) {
-            await this.removeBookmark(item);
-        },
-
-        // 导入书签
-        onImportBookmarks(sites) {
-            Promise.map(sites, item => {
-                this.saveBookmark({ form: {
-                    name: item.title,
-                    url: item.url,
-                    logo: `chrome://favicon/64@2x/${item.url}`,
-                } });
-            }).then(() => {
-                console.log(111);
-            });
-            console.log(sites);
-        },
-
         // i18n
         onLocaleChange() {
             this.$i18n.locale = this.config.locale;
+            document.documentElement.lang = this.config.locale;
+            document.title = this.$t('NewTabs', { name: manifest.name });
         },
 
         // 导入配置
-        onUploadAction({ config, bookmarks }) {
-            Object.assign(this.config, config);
-            this.restoreBackupBookmarks(bookmarks);
+        onUploadAction({ config }) {
+            Object.assign(this.config, getConfigOverrides(config));
             this.$message({
                 message: this.$t('RestoreBackupSuccess'),
                 type: 'success'
