@@ -1,93 +1,57 @@
 <p align="center">
-    <img src="./assets/logo.png" width="150" />
-</p>
-<p align="center">
-    <a href="https://github.com/zhuowenli/githuber/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/License-MPL--2.0-fe7d37.svg?style=flat-square" alt="gitmoji commits">
-    </a>
-    <a href="https://gitmoji.carloscuesta.me" target="_blank">
-        <img src="https://img.shields.io/badge/Gitmoji%20Commits-%20😜-FFDD67.svg?style=flat-square" alt="gitmoji commits">
-    </a>
-    <a href="https://github.com/zhuowenli/githuber/pulls">
-        <img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square" alt="PRs welcome">
-    </a>
+    <img src="./static/assets/icon/icon.png" alt="RepoNova 图标" width="96" />
 </p>
 
-## GITHUBER
+# RepoNova
 
-:octocat: 这是一个帮助 GitHub 开发者每日发现优质内容的浏览器主页拓展。
+RepoNova 将 GitHub 热榜和网页搜索放在 Chrome 的新标签页里，方便快速发现热门开源项目和开发者。
 
-✔ 支持四大搜索引擎：谷歌、百度、必应、雅虎<br>
-✔ 添加便捷书签<br>
-✔ 爬 Github Trending 展示所有编程语言的每日、每周、每月热门 Repo<br>
-✔ 项目开源，方便大家进行代码审计、添加新功能<br>
-✔ 支持中英文、备份数据、以及基本视图设置
+![RepoNova 夜间模式下的新标签页，使用示例数据](./assets/reponova-preview.png)
 
-![screenshot](./assets/0.png)
+## 主要功能
 
-One-click install from Google Chrome Web Store ⬇️ ⬇️ ⬇️
+- 浏览 GitHub 热门仓库和开发者，按今日、本周、本月及编程语言筛选。
+- 从热榜筛选项旁边直接搜索网页。支持 Google、必应、DogeDoge、DuckDuckGo 和 Startpage，点击搜索框左侧的图标即可切换。
+- 输入关键词后可选「搜索自 GitHub」或「搜索自 Linux Do」。GitHub 仓库结果默认按 Star 数从高到低排列。
+- 首次打开默认使用简体中文和夜间模式。可在右上角的设置里切换语言和主题，也可导出和恢复设置。
 
-<a target="_blank" href="https://chrome.google.com/webstore/detail/githuber/janmcneaglgklfljjcpihkkomeghljnf"><img alt="Try it now"  width="300" src="https://raw.github.com/GoogleChrome/chrome-app-samples/master/tryitnowbutton.png" title="Click here to install this sample from the Chrome Web Store"></img></a>
+## 安装到 Chrome
 
-## 本地开发
+需要 Chrome 88 或更高版本。
 
-用于调试 `chrome` 特性，代码编译成功后手动刷新页面方可生效
+1. 解压已有的 `reponova-<版本号>.zip` 安装包，或按下方步骤从源码生成 `dist`。
+2. 在 Chrome 地址栏打开 `chrome://extensions/`，开启右上角的「开发者模式」。
+3. 点击「加载已解压的扩展程序」，选择包含 `manifest.json` 的目录。源码构建的产物位于 `dist`。
+4. 打开一个新标签页查看 RepoNova。更新同一个目录后，在扩展管理页点击「重新加载」。
 
-1. 安装依赖
+## 从源码构建
 
-    ```bash
-    npm i
-    ```
+使用 Node.js 22 和 npm。生产构建已在 Node.js 22.20.0 上验证。
 
-2. 编译代码
+```bash
+git clone --branch develop https://github.com/lemonAlpha23/githuber.git
+cd githuber
+npm install
+npm run build
+```
 
-    ```bash
-    npm run watch
-    ```
+`npm run build` 会重新生成 `dist`。修改扩展源码时，可用 `npm run watch` 持续编译。编译完成后，在 Chrome 扩展管理页重新加载扩展。
 
-3. 打开 Chrome 扩展程序 [chrome://extensions/](chrome://extensions/)，开启开发者模式
-4. 点击**加载已解压的扩展程序**，找到编译后输出的 `dist` 目录，加载代码
+如果 Linux 上的文件监听报 `ENOSPC`，可用 `CHOKIDAR_USEPOLLING=true npm run watch` 改用轮询。
 
-## 服务端部署
+## 服务端开发
 
-1. 添加配置文件
+安装和使用浏览器扩展无需启动本地服务端。如需开发仓库附带的 Koa 服务，先准备 MySQL，再复制环境配置模板并填写本地连接信息。
 
-    ```bash
-    # 添加 .env 填写正确的配置信息
-    cp .env.example .env
-    ```
+```bash
+cp .env.example .env
+npm run db:migrate
+npm run nodemon
+```
 
-2. 创建数据库（默认用MySQL）
+## 项目与许可
 
-    ```bash
-    # 初始化数据表
-    yarn db:migrate
-    ```
+- [RepoNova 源码（develop）](https://github.com/lemonAlpha23/githuber/tree/develop)
+- [维护者 lemonAlpha23](https://github.com/lemonAlpha23)
 
-3. 启动服务
-
-    ```bash
-    # 开发环境
-    yarn nodemon
-
-    # 生产环境
-    yarn start
-    ```
-
-## TODO LIST
-
-- [ ] 高级设置（待定）
-    - RSS
-- [ ] 数据同步
-    - [x] 手动备份
-    - 从云端恢复数据
-    - 账号（登录，注册）
-- [ ] 最常访问（待定）
-
-## 相关链接
-
-- [GitHub Octicons](https://octicons.github.com/)
-
-## License
-
-Githuber © [zhuowenli](https://github.com/zhuowenli), Released under the [Mozilla Public License 2.0](./LICENSE) License.
+RepoNova 基于卓文理创建的 [GITHUBER](https://github.com/zhuowenli/githuber) 项目，沿用 [Mozilla Public License 2.0](./LICENSE)。
