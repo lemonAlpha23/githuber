@@ -71,6 +71,7 @@ export default {
     RankUp: '上升 {count} 位',
     RankDown: '下降 {count} 位',
     MoreStarredRepositories: '更多高星项目',
+    StarCountUnavailable: '暂未获取到累计 Star',
 
     // network error
     NetworkErrorTitle: '网络异常',

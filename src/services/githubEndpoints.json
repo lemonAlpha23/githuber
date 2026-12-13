@@ -1,3 +1,4 @@
 {
-    "trending": "https://gtrend.infly.io"
+    "trending": "https://gtrend.infly.io",
+    "repositorySearch": "https://api.github.com/search/repositories"
 }

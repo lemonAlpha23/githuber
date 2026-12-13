@@ -2,14 +2,14 @@
     "manifest_version": 3,
     "name": "RepoNova",
     "description": "Discover trending GitHub repositories and search the web from every new tab.",
-    "version": "1.8.26",
+    "version": "1.8.27",
     "icons": {
         "16": "assets/icon/icon-16.png",
         "48": "assets/icon/icon-48.png",
         "128": "assets/icon/icon-128.png"
     },
     "content_security_policy": {
-        "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https://gtrend.infly.io http://suggestion.baidu.com http://nssug.baidu.com http://githuber.zhuowenli.com http://up-z0.qiniu.com"
+        "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https://gtrend.infly.io https://api.github.com/search/repositories http://suggestion.baidu.com http://nssug.baidu.com http://githuber.zhuowenli.com http://up-z0.qiniu.com"
     },
     "chrome_url_overrides": {
         "newtab": "./index.html"

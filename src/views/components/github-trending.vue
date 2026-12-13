@@ -68,7 +68,9 @@
                         span.color(:style="{background: item.languageColor}")
                         span.lang {{item.language}}
                         svg.octicon.octicon-star(v-html="octicons.star.path")
-                        span.stars {{item.stars}}
+                        span.stars(
+                            :title="item.totalStars === null ? $t('StarCountUnavailable') : null"
+                        ) {{item.totalStars === null ? '—' : item.totalStars}}
                             .added +{{item.currentPeriodStars}}
                         svg.octicon.octicon-repo-forked(v-html="octicons['repo-forked'].path")
                         span.forks {{item.forks}}

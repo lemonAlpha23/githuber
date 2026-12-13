@@ -71,6 +71,7 @@ export default {
     RankUp: 'Up {count} places',
     RankDown: 'Down {count} places',
     MoreStarredRepositories: 'More top-starred repositories',
+    StarCountUnavailable: 'Total stars unavailable',
 
     // network error
     NetworkErrorTitle: 'Network error',

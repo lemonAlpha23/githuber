@@ -8,17 +8,21 @@
 
 import { fetch } from '../../services/fetch';
 import endpoints from '../../services/githubEndpoints.json';
+import { fetchMissingStarCounts, withTotalStars } from '../../services/githubStarCounts';
 import storage from '../../services/storage';
 import * as types from '../types';
 
 const CACHE_KEY_PREFIX = 'GITHUBER_TRENDING:';
 const CACHE_DURATION_MS = 30 * 60 * 1000;
+const STAR_COUNTS_RETRY_MS = 60 * 1000;
 const REQUEST_TIMEOUT_MS = 10000;
 const REPOSITORIES = 'repositories';
 const DEVELOPERS = 'developers';
 const BEGIN_REQUEST = 'BEGIN_REQUEST';
 const RECORD_DISCOVERY = 'RECORD_DISCOVERY';
+const RECEIVE_TOTAL_STARS = 'RECEIVE_TOTAL_STARS';
 const pendingLists = new Map();
+const pendingStarCounts = new Map();
 
 function normalizeQuery({ lang = [], since, type }) {
     const languages = Array.isArray(lang) ? lang : [lang];
@@ -124,14 +128,31 @@ async function loadTrending(query) {
     const fetchedAt = Date.now();
 
     if (previous && fetchedAt - previous.fetchedAt < CACHE_DURATION_MS) {
-        return previous;
+        return { key, type: normalized.type, snapshot: previous };
     }
 
     const lists = await Promise.all(normalized.languages.map(language => getList(normalized, language)));
     const items = combineLists(lists, normalized.type);
     const snapshot = { items, rankChanges: compareRankings(previous && previous.items, items), fetchedAt };
     saveSnapshot(key, snapshot);
-    return snapshot;
+    return { key, type: normalized.type, snapshot };
+}
+
+function startStarRefresh(key, snapshot) {
+    const checkedAt = snapshot.starCountsCheckedAt || 0;
+    if (Date.now() - checkedAt < STAR_COUNTS_RETRY_MS) return null;
+    if (!snapshot.items.some(item => item.totalStars === null)) return null;
+
+    const pendingKey = JSON.stringify([key, snapshot.fetchedAt]);
+    if (pendingStarCounts.has(pendingKey)) return pendingStarCounts.get(pendingKey);
+
+    const pending = fetchMissingStarCounts(snapshot.items, endpoints.repositorySearch).then((totals) => {
+        const items = withTotalStars(snapshot.items, totals);
+        saveSnapshot(key, { ...snapshot, items, starCountsCheckedAt: Date.now() });
+        return items;
+    }).finally(() => pendingStarCounts.delete(pendingKey));
+    pendingStarCounts.set(pendingKey, pending);
+    return pending;
 }
 
 export const getters = {
@@ -143,13 +164,22 @@ export const actions = {
     async fetchTrending({ commit, state }, query) {
         const requestId = state.requestId + 1;
         commit(BEGIN_REQUEST, requestId);
-        const snapshot = await loadTrending(query);
+        const { key, type, snapshot } = await loadTrending(query);
+        const repositories = type === REPOSITORIES;
+        const items = repositories ? withTotalStars(snapshot.items) : snapshot.items;
+        const displayed = { ...snapshot, items };
 
         if (requestId === state.requestId) {
-            commit(types.RECEIVE_GITHUB_TRENDINGS, snapshot);
+            commit(types.RECEIVE_GITHUB_TRENDINGS, displayed);
+            const refresh = repositories && startStarRefresh(key, displayed);
+            if (refresh) {
+                refresh.then((updated) => {
+                    if (requestId === state.requestId) commit(RECEIVE_TOTAL_STARS, updated);
+                }).catch(() => console.warn('读取累计 Star 失败'));
+            }
         }
 
-        return snapshot.items;
+        return items;
     },
 
     discoverTrending({ state, commit }) {
@@ -174,6 +204,10 @@ export const mutations = {
         state.trendings = snapshot.items;
         state.rankChanges = snapshot.rankChanges;
         state.discovered = [];
+    },
+
+    [RECEIVE_TOTAL_STARS](state, items) {
+        state.trendings = items;
     },
 
     [RECORD_DISCOVERY](state, { url, reset }) {
