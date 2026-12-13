@@ -5,20 +5,24 @@
  */
 
 import Vue from 'vue';
-import ElementUI from 'element-ui';
-import 'element-ui/lib/theme-chalk/index.css';
-import IScrollView from 'vue-iscroll-view';
-import IScroll from 'iscroll';
+import {
+    Autocomplete, Button, Card, Dropdown, DropdownItem, DropdownMenu, Form, FormItem,
+    Message, Notification, Option, RadioButton, RadioGroup, Select, Switch,
+} from 'element-ui';
 
 import store from './vuex';
 import './stylesheet/index.sass';
 import main from './views/main.vue';
 import i18n from './lang';
 
-Vue.config.devtools = true;
+Vue.config.devtools = process.env.NODE_ENV !== 'production';
 
-Vue.use(IScrollView, IScroll);
-Vue.use(ElementUI);
+[
+    Autocomplete, Button, Card, Dropdown, DropdownItem, DropdownMenu, Form, FormItem,
+    Option, RadioButton, RadioGroup, Select, Switch,
+].forEach(component => Vue.use(component));
+Vue.prototype.$message = Message;
+Vue.prototype.$notify = Notification;
 
 export default new Vue({
     i18n,

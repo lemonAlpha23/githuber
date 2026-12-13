@@ -13,10 +13,6 @@
         flex-wrap: wrap
         gap: 10px
         padding: 10px 55px 10px 15px
-        .el-radio-group
-            margin-inline-start: auto
-            white-space: nowrap
-
         .select
             display: flex
             align-items: center
@@ -52,14 +48,27 @@
                     .el-input__inner
                         height: 40px !important
 
-    .vue-waterfall-slot
-        padding: 10px
-
     &__content
         display: flex
         flex-direction: row
         flex-wrap: wrap
         padding: 10px
+
+    &__actions
+        display: flex
+        align-items: center
+        gap: 10px
+        margin-inline-start: auto
+        white-space: nowrap
+        .el-button
+            background: var(--background)
+            border-color: var(--borderColor)
+            color: var(--fontColor)
+            &:hover:not(.is-disabled), &:focus
+                color: var(--darkBlue)
+                border-color: var(--darkBlue)
+            &.is-disabled
+                color: var(--gray)
 
     &__loading
         position: relative
@@ -95,9 +104,27 @@
 
     .trending
         display: block
+        position: relative
         box-shadow: none
         padding: 10px
         width: 100%
+
+        &__rank
+            position: absolute
+            z-index: 1
+            top: 28px
+            right: 26px
+            padding: 3px 6px
+            border-radius: 4px
+            background: var(--backgroundLighter)
+            color: var(--green)
+            font-size: 11px
+            &--down
+                color: var(--red)
+
+        &--with-rank
+            .repositories__title, .author
+                padding-right: 60px
 
         .octicon
             width: 14px
@@ -202,6 +229,7 @@
                 flex-direction: column
                 justify-content: center
                 flex: 1
+                min-width: 0
                 padding-left: 16px
                 h2
                     margin: 0
@@ -209,12 +237,18 @@
                     font-size: 20px
                     line-height: 30px
                     font-weight: normal
-                    white-space: nowrap
+                    @include ellipsis
                 p
                     margin: 0
                     font-size: 14px
                     line-height: 24px
                     color: var(--fontColor)
+
+        &__more
+            display: inline-block
+            margin-top: 10px
+            color: var(--darkBlue)
+            font-size: 12px
 
         &__content
             position: relative

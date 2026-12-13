@@ -1,6 +1,7 @@
 <template lang="pug">
-    .main
+    .main(:class="{ 'main--cat': config.showCat }")
         main.main-content
+            cat-pet(v-if="config.showCat")
             github-trending(
                 :lang="config.lang"
                 :since="config.since"
@@ -32,6 +33,7 @@
 import octicons from 'octicons';
 import searchBox from './components/search.vue';
 import githubTrending from './components/github-trending.vue';
+import CatPet from './components/cat-pet.vue';
 import mainSetting from './components/setting.vue';
 import storage from '../services/storage';
 import defaultConfig, { getConfigOverrides } from '../services/config';
@@ -41,7 +43,7 @@ import manifest from '../../static/manifest.json';
 
 export default {
     name: 'hero',
-    components: { searchBox, githubTrending, mainSetting },
+    components: { searchBox, githubTrending, mainSetting, CatPet },
     data() {
         const savedConfig = storage.getItem('GITHUBER_CONFIGURATION');
         return {

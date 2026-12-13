@@ -28,6 +28,7 @@
 
     &-title
         position: relative
+        flex-shrink: 0
         height: 44px
         line-height: 44px
         border-bottom: 1px solid var(--borderColor)
@@ -38,14 +39,12 @@
         box-shadow: 0 0 3px 0 var(--borderColor)
 
     &-content
-        height: calc(100vh - 44px)
+        flex: 1
+        min-height: 0
+        overflow-y: auto
+        overscroll-behavior: contain
         padding: 20px
         background: var(--backgroundLighter)
-
-        .scroller:after
-            content: ''
-            display: block
-            height: 20px
 
         .el-card
             box-shadow: none

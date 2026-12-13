@@ -13,9 +13,10 @@
                     :multiple-limit="5"
                     v-model="query.lang"
                     :placeholder="$t('AllLanguages')"
+                    @visible-change="onLanguageMenuVisibility"
                 )
                     el-option(
-                        v-for="item in languages"
+                        v-for="item in languageOptions"
                         :key="item.value"
                         :value="item.value"
                         :label="item.name"
@@ -23,9 +24,15 @@
 
             slot(name="search")
 
-            el-radio-group(v-model="query.type" size="small")
-                el-radio-button(label="repositories") {{$t('Repositories')}}
-                el-radio-button(label="developers") {{$t('Developers')}}
+            .github-trending__actions
+                el-button(
+                    size="mini"
+                    :disabled="loading || fetchError || !trendings.length"
+                    @click="onDiscoverAction"
+                ) {{$t('DiscoverRandomly')}}
+                el-radio-group(v-model="query.type" size="small")
+                    el-radio-button(label="repositories") {{$t('Repositories')}}
+                    el-radio-button(label="developers") {{$t('Developers')}}
 
         slot(name="header-divider")
 
@@ -41,7 +48,14 @@
             .trending(
                 v-for="(item, inx) in trendings"
                 :key="inx"
+                :class="{ 'trending--with-rank': rankChanges[item.url] === null || rankChanges[item.url] }"
             )
+                span.trending__rank(v-if="rankChanges[item.url] === null") {{$t('NewOnRanking')}}
+                span.trending__rank(
+                    v-else-if="rankChanges[item.url]"
+                    :class="{ 'trending__rank--down': rankChanges[item.url] < 0 }"
+                    :title="rankTitle(rankChanges[item.url])"
+                ) {{rankChanges[item.url] > 0 ? '↑' : '↓'}}{{Math.abs(rankChanges[item.url])}}
                 el-card.repositories(
                     v-if="query.type === 'repositories'"
                     @click.native.exact="onLinkTapAction(item.url)"
@@ -59,7 +73,7 @@
                         svg.octicon.octicon-repo-forked(v-html="octicons['repo-forked'].path")
                         span.forks {{item.forks}}
                     .repositories__built
-                        | {{$t('BuiltBy')}}
+                        span(v-if="item.builtBy && item.builtBy.length") {{$t('BuiltBy')}}
                         img(v-for="(item, inx) in item.builtBy" :key="inx" :src="item.avatar")
 
                 el-card.developers(v-if="query.type === 'developers'")
@@ -70,7 +84,7 @@
                     )
                         img.avatar(:src="item.avatar")
                         .author
-                            h2 {{item.author}}
+                            h2 {{item.name || item.author || item.username}}
                             p {{item.username}}
 
                     .developers__content
@@ -79,22 +93,24 @@
                             span {{item.repo.name}}
 
                         p(v-if="item.repo") {{item.repo.description}}
+                    a.developers__more(
+                        v-if="getDeveloperRepositoriesUrl(item.username)"
+                        :href="getDeveloperRepositoriesUrl(item.username)"
+                        target="_blank"
+                        rel="noopener"
+                    ) {{$t('MoreStarredRepositories')}}
+
 </template>
 
 <script>
 import { Loading } from 'element-ui';
 import octicons from 'octicons';
 import { mapGetters, mapActions } from 'vuex';
-import Waterfall from 'vue-waterfall/lib/waterfall';
-import WaterfallSlot from 'vue-waterfall/lib/waterfall-slot';
 import languages from '../../services/languages';
+import { getDeveloperRepositoriesUrl } from '../../services/githubLinks';
 
 export default {
     name: 'github-trending',
-    components: {
-        Waterfall,
-        WaterfallSlot
-    },
     props: {
         lang: [String, Array],
         since: String,
@@ -110,10 +126,11 @@ export default {
         }
 
         return {
-            languages,
             octicons,
             fetchError: false,
             loading: false,
+            languageMenuOpened: false,
+            requestId: 0,
             query: {
                 lang,
                 since: this.since || 'weekly',
@@ -125,11 +142,28 @@ export default {
         this.init();
     },
     computed: {
-        ...mapGetters('github', ['trendings'])
+        languageOptions() {
+            const selected = Array.isArray(this.query.lang) ? this.query.lang : [];
+            return this.languageMenuOpened
+                ? languages
+                : languages.filter(option => selected.includes(option.value));
+        },
+        ...mapGetters('github', ['trendings', 'rankChanges']),
     },
     methods: {
-        ...mapActions('github', ['fetchTrending']),
+        ...mapActions('github', ['fetchTrending', 'discoverTrending']),
+        getDeveloperRepositoriesUrl,
+        onLanguageMenuVisibility(visible) {
+            if (visible) {
+                this.languageMenuOpened = true;
+            }
+        },
+        rankTitle(change) {
+            return this.$t(change > 0 ? 'RankUp' : 'RankDown', { count: Math.abs(change) });
+        },
         async init() {
+            const requestId = this.requestId + 1;
+            this.requestId = requestId;
             const { loading } = this.$refs;
             const loadingInstance = Loading.service({ target: loading });
 
@@ -140,12 +174,22 @@ export default {
                 this.$emit('update', this.query);
                 await this.fetchTrending(this.query);
             } catch (e) {
-                console.log(e);
-                this.fetchError = true;
+                if (requestId === this.requestId) {
+                    console.warn('加载热榜失败');
+                    this.fetchError = true;
+                }
+            } finally {
+                if (requestId === this.requestId) {
+                    this.loading = false;
+                }
+                loadingInstance.close();
             }
-
-            this.loading = false;
-            loadingInstance.close();
+        },
+        async onDiscoverAction() {
+            const item = await this.discoverTrending();
+            if (item) {
+                this.onLinkTapAction(item.url, true);
+            }
         },
         onLinkTapAction(link, jump) {
             this.$emit('tap', link, jump);

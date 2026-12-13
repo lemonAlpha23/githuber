@@ -6,6 +6,23 @@
 
 'use strict';
 
+export const GITHUB_REPOSITORY_SEARCH = 'https://github.com/search?q=%s&type=repositories&s=stars&o=desc';
+
+export function buildSearchUrl(template, text) {
+    const query = encodeURIComponent(text);
+    return template.includes('%s') ? template.replace('%s', query) : template + query;
+}
+
+export function resolveSearchShortcut(text, engines) {
+    const match = /^([a-z]+)\s+(.+)$/i.exec(text.trim());
+    if (!match) {
+        return null;
+    }
+
+    const engine = engines.find(item => item.shortcut === match[1].toLowerCase());
+    return engine ? buildSearchUrl(engine.url, match[2]) : null;
+}
+
 export default [
     {
         name: 'Google',

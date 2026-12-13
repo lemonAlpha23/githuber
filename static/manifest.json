@@ -2,7 +2,7 @@
     "manifest_version": 3,
     "name": "RepoNova",
     "description": "Discover trending GitHub repositories and search the web from every new tab.",
-    "version": "1.8.11",
+    "version": "1.8.26",
     "icons": {
         "16": "assets/icon/icon-16.png",
         "48": "assets/icon/icon-48.png",

@@ -6,7 +6,8 @@
 
 'use strict';
 
-import { get, jsonp } from '../../services/fetch';
+import { jsonp } from '../../services/fetch';
+import { GITHUB_REPOSITORY_SEARCH } from '../../services/searchEngines';
 import * as types from '../types';
 
 export const getters = {
@@ -71,11 +72,13 @@ export const actions = {
         commit(types.RECEIVE_SEARCH_ENGINES, [
             {
                 name: 'GitHub',
-                url: 'https://github.com/search?q=%s&type=repositories&s=stars&o=desc'
+                shortcut: 'gh',
+                url: GITHUB_REPOSITORY_SEARCH,
             },
             {
                 name: 'Linux Do',
-                url: 'https://linux.do/search?q=%s'
+                shortcut: 'ld',
+                url: 'https://linux.do/search?q=%s',
             },
         ]);
     },

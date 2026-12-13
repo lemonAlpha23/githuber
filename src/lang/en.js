@@ -39,6 +39,7 @@ export default {
     // 视图
     View: 'View',
     Theme: 'Night Mode',
+    ShowCat: 'Cat companion',
     Language: 'Language',
 
     // 数据备份
@@ -65,6 +66,11 @@ export default {
     Repositories: 'Repositories',
     Developers: 'Developers',
     BuiltBy: 'Built by',
+    DiscoverRandomly: 'Random pick',
+    NewOnRanking: 'New on list',
+    RankUp: 'Up {count} places',
+    RankDown: 'Down {count} places',
+    MoreStarredRepositories: 'More top-starred repositories',
 
     // network error
     NetworkErrorTitle: 'Network error',

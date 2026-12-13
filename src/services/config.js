@@ -15,6 +15,7 @@ const defaultConfig = {
     lang: [],
     locale: 'zh',
     nightMode: true,
+    showCat: true,
     openSearchInNewTab: false,
     openLinkInNewTab: false,
     showSetting: false,

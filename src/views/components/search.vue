@@ -46,7 +46,7 @@
 <script>
 import { mapGetters, mapActions } from 'vuex';
 import defaultConfig from '../../services/config';
-import searchEngines from '../../services/searchEngines';
+import searchEngines, { buildSearchUrl, resolveSearchShortcut } from '../../services/searchEngines';
 
 export default {
     name: 'search-box',
@@ -79,7 +79,7 @@ export default {
          * @param {Function} cb 回调
          */
         onQuerySearchAction(str, cb) {
-            if (!str) {
+            if (!str || resolveSearchShortcut(str, this.customSearchEngines)) {
                 cb([]);
                 return;
             }
@@ -115,24 +115,19 @@ export default {
             }
 
             if (search) {
-                const query = encodeURIComponent(this.searchText);
-                if (/%s/.test(search)) {
-                    return this.$emit('search', search.replace('%s', query));
-                }
-
-                return this.$emit('search', search + query);
+                return this.$emit('search', buildSearchUrl(search, this.searchText), jump);
             }
 
             if (url) {
-                return this.$emit('search', url);
+                return this.$emit('search', url, jump);
             }
 
             if (name) {
                 this.searchText = name;
             }
 
-            const query = encodeURIComponent(this.searchText);
-            return this.$emit('search', `${this.searchEngine.url}${query}`, jump);
+            const shortcutUrl = resolveSearchShortcut(this.searchText, this.customSearchEngines);
+            return this.$emit('search', shortcutUrl || buildSearchUrl(this.searchEngine.url, this.searchText), jump);
         },
 
         /**

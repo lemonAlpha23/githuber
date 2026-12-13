@@ -39,6 +39,7 @@ export default {
     // 视图
     View: '视图',
     Theme: '夜间模式',
+    ShowCat: '底部小猫',
     Language: '语言',
 
     // 数据备份
@@ -65,6 +66,11 @@ export default {
     Repositories: '仓库',
     Developers: '开发者',
     BuiltBy: '贡献者',
+    DiscoverRandomly: '随机发现',
+    NewOnRanking: '新上榜',
+    RankUp: '上升 {count} 位',
+    RankDown: '下降 {count} 位',
+    MoreStarredRepositories: '更多高星项目',
 
     // network error
     NetworkErrorTitle: '网络异常',

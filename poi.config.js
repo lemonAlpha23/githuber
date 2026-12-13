@@ -9,7 +9,7 @@
 const path = require('path');
 const manifest = require('./static/manifest.json');
 
-module.exports = (options, req) => ({
+module.exports = options => ({
     entry: 'src/index.js',
     host: '0.0.0.0',
     filename: {
@@ -45,8 +45,6 @@ module.exports = (options, req) => ({
     },
     webpack(cfg) {
         cfg.resolve.modules.push(path.resolve('src'));
-        cfg.resolve.alias.vue$ = 'vue/dist/vue.js';
-
         if (!options.dev) {
             cfg.devtool = false;
             cfg.bail = true;
@@ -56,5 +54,4 @@ module.exports = (options, req) => ({
 
         return cfg;
     },
-    vendor: options.mode === 'test' ? false : Object.keys(require('./package.json').dependencies),
 });

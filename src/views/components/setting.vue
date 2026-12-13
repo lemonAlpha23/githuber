@@ -1,11 +1,7 @@
 <template lang="pug">
     .setting(:class="{show: config.showSetting}")
         .setting-title {{$t('Setting')}}
-        iscroll-view.setting-content(
-            :scrollerClass="{scroller: true}"
-            :options="{mouseWheel: true}"
-            ref="scrollView"
-        )
+        .setting-content
             el-card
                 div(slot="header") {{$t('GoalOpeningMethod')}}
                 el-form
@@ -24,6 +20,8 @@
                             el-option(label="English" value="en")
                     el-form-item(:label="$t('Theme')")
                         el-switch(v-model="config.nightMode")
+                    el-form-item(:label="$t('ShowCat')")
+                        el-switch(v-model="config.showCat" :aria-label="$t('ShowCat')")
 
             el-card
                 div(slot="header") {{$t('DataBackup')}}

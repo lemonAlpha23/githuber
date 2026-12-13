@@ -16,6 +16,19 @@
         overflow-y: auto
         background: var(--backgroundLighter)
 
+    &--cat
+        --cat-tree-size: min(100px, 32vw, 18vh)
+
+        .main-content
+            isolation: isolate
+
+        .github-trending
+            position: relative
+            z-index: 1
+
+        @media (min-width: $cat-habitat-wide)
+            --cat-tree-size: min(245px, 21vw, 40vh)
+
     &__search
         flex: 1 1 240px
         min-width: 0
