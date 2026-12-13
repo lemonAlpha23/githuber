@@ -16,7 +16,7 @@
     "superpowers@superpowers-marketplace": false,
     "claude-hud@claude-hud": false,
     "mattpocock-skills@mattpocock": false,
-    "ecc@ecc": true,
+    "ecc@ecc": false,
     "i-have-adhd@i-have-adhd": false,
     "context-mode@context-mode": true,
     "drawio@drawio": false
