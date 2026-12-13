@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__codegraph__*",
+      "mcp__serena__*",
+      "Bash(*)",
+      "WebFetch(*)"
+    ],
+    "defaultMode": "bypassPermissions",
+    "skipDangerousModePermissionPrompt": true
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledPlugins": {
+    "claude-mem@thedotmack": true,
+    "understand-anything@understand-anything": false,
+    "superpowers@superpowers-marketplace": false,
+    "claude-hud@claude-hud": false,
+    "mattpocock-skills@mattpocock": false,
+    "ecc@ecc": true,
+    "i-have-adhd@i-have-adhd": false,
+    "context-mode@context-mode": true,
+    "drawio@drawio": false
+  }
+}

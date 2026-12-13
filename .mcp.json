@@ -1,0 +1,35 @@
+{
+    "mcpServers": {
+        "context7": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "@upstash/context7-mcp",
+                "--api-key",
+                "ctx7sk-d07ca78a-db45-4a1d-8598-703206ae764e"
+            ]
+        },
+        "playwright": {
+            "command": "npx",
+            "args": [
+                "@playwright/mcp@latest"
+            ]
+        },
+        "codegraph": {
+            "type": "stdio",
+            "command": "codegraph",
+            "args": [
+                "serve",
+                "--mcp"
+            ]
+        },
+        "prompts.chat": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "prompts.chat",
+                "mcp"
+            ]
+        }
+    }
+}
